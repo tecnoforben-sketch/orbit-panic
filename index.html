@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c12" />
+    <meta name="description" content="A high-pressure visual search game. Find every target before the orbit closes." />
+    <title>Orbit Panic — focus under pressure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Orbit Panic home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>ORBIT<span class="brand-light">PANIC</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="session-pill"><span class="live-dot"></span> ATTENTION TRIAL 01</span>
+          <button id="settings-button" class="icon-button settings-button" type="button" aria-label="Set desktop reminders" title="Desktop reminder settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="m19.4 13.4 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-2.5l-.3-1.5a7.8 7.8 0 0 1-1.5-.8l-1.4.5-1.2-2.1 1.1-.9a7 7 0 0 1 0-1.7l-1.1-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.5-.8l.3-1.5h2.5l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.2 2.1-1.1.9a7 7 0 0 1 0 1.7Z"/></svg>
+            <span class="sound-label">REMINDERS</span>
+          </button>
+          <button id="sound-toggle" class="icon-button" type="button" aria-label="Turn sound off" title="Sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
+            <span class="sound-label">SOUND ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A VISUAL SEARCH UNDER PRESSURE</div>
+          <h1>Can you keep<br />your <em>focus?</em></h1>
+          <p>Find each target in order. The rings never wait for you.</p>
+        </section>
+
+        <section class="game-layout" aria-label="Orbit Panic game">
+          <div class="game-panel">
+            <div class="panel-topline">
+              <div class="round-heading">
+                <span class="round-label" id="round-label">STAGE 01 / SMALL ORBIT</span>
+                <span class="round-mode" id="mode-label">NUMBERS</span>
+              </div>
+              <span class="round-status" id="round-status"><span class="status-dot"></span> READY</span>
+            </div>
+
+            <div class="target-row">
+              <div class="target-prompt">
+                <span class="micro-label" id="instruction-label">FIND NEXT</span>
+                <div class="target-value" id="target-value">1</div>
+              </div>
+              <div class="target-stats">
+                <div class="timer-block" id="timer-block">
+                  <svg class="timer-ring" viewBox="0 0 58 58" aria-hidden="true">
+                    <circle class="timer-track" cx="29" cy="29" r="25"></circle>
+                    <circle class="timer-arc" id="timer-arc" cx="29" cy="29" r="25"></circle>
+                  </svg>
+                  <div class="timer-copy"><strong id="timer-value">60</strong><span>SEC</span></div>
+                </div>
+                <div class="progress-copy"><strong id="progress-value">0 / 20</strong><span>FOUND</span></div>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-label="Stage progress"><div class="progress-fill" id="progress-fill"></div><div class="ghost-fill" id="ghost-fill"></div></div>
+            <div class="ghost-label" id="ghost-label" hidden>YOUR BEST <span id="ghost-value">0</span></div>
+
+            <div class="board-wrap" id="board-wrap">
+              <div class="board" id="board" aria-label="Rotating number rings"></div>
+              <div class="board-center" aria-hidden="true">
+                <span class="center-glyph">✳</span>
+                <span class="center-caption">STAY<br />SHARP</span>
+              </div>
+              <div class="board-flash" id="board-flash" aria-hidden="true"></div>
+              <div class="result-overlay" id="result-overlay" hidden>
+                <div class="result-card">
+                  <span class="result-kicker" id="result-kicker">TIME'S UP</span>
+                  <h2 id="result-title">How far did you get?</h2>
+                  <p id="result-question">Make a guess before the reveal.</p>
+                  <form id="result-form" class="result-form">
+                    <label class="sr-only" for="result-guess" id="result-input-label">Your estimate</label>
+                    <input id="result-guess" inputmode="numeric" type="number" min="0" placeholder="Your guess" autocomplete="off" />
+                    <button class="button button-primary" type="submit">REVEAL</button>
+                  </form>
+                  <div class="result-reveal" id="result-reveal" hidden></div>
+                  <div class="result-actions" id="result-actions" hidden>
+                    <button class="button button-primary" id="continue-button" type="button">NEXT STAGE <span aria-hidden="true">→</span></button>
+                    <button class="button button-quiet" id="retry-button" type="button">RUN IT BACK</button>
+                    <button class="button button-quiet" id="share-button" type="button">COPY RUN</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="game-controls">
+              <button class="button button-primary start-button" id="start-button" type="button"><span class="play-triangle" aria-hidden="true"></span> START ROUND</button>
+              <button class="button button-quiet" id="restart-button" type="button" hidden>RESTART</button>
+              <span class="control-hint" id="control-hint"><kbd>Tap</kbd> the next target wherever it appears</span>
+              <span class="streak-counter" id="streak-counter">STREAK <strong id="streak-value">0</strong><span id="multiplier-value">×1</span></span>
+            </div>
+            <div class="feedback-line" id="feedback-line" aria-live="polite">Choose a stage, then get ready.</div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="side-heading">
+              <div><span class="micro-label" id="side-kicker">SELECT A RUN</span><h2 id="side-title">Stages</h2></div>
+              <button class="unlocked-count view-switch" id="leaderboard-button" type="button">LEADERBOARD ↗</button>
+            </div>
+
+            <div id="stage-content">
+              <div class="mode-selector" role="group" aria-label="Choose game mode">
+                <button class="mode-button active" data-mode="numbers" type="button">NUMBERS</button>
+                <button class="mode-button" data-mode="odd" type="button">ODD</button>
+                <button class="mode-button" data-mode="even" type="button">EVEN</button>
+                <button class="mode-button" data-mode="reverse" type="button">REVERSE</button>
+                <button class="mode-button" data-mode="mixed" type="button">MIXED</button>
+                <button class="mode-button" data-mode="words" type="button">WORDS</button>
+              </div>
+              <div class="stage-list" id="stage-list" role="listbox" aria-label="Stages"></div>
+            </div>
+
+            <div class="leaderboard-content" id="leaderboard-content" hidden>
+              <div class="leaderboard-summary"><span><strong id="history-total">0</strong><small>RUNS SAVED</small></span><span><strong id="history-best">0</strong><small>BEST SCORE</small></span></div>
+              <div class="leaderboard-tabs" role="group" aria-label="Leaderboard view">
+                <button class="leaderboard-tab active" data-board-view="top" type="button">TOP RUNS</button>
+                <button class="leaderboard-tab" data-board-view="history" type="button">HISTORY</button>
+              </div>
+              <div class="history-actions">
+                <button class="history-action" id="export-history" type="button">EXPORT BACKUP</button>
+                <button class="history-action" id="import-history" type="button">RESTORE BACKUP</button>
+                <input id="history-backup-file" type="file" accept="application/json,.json" hidden>
+              </div>
+              <ol class="leaderboard-list" id="leaderboard-list"></ol>
+              <p class="leaderboard-note">Your top runs and recent history stay on this PC. Export a backup to keep or move your record. Online rankings need a shared account service.</p>
+            </div>
+
+            <div class="challenge-row">
+              <button class="challenge-button" id="daily-button" type="button">
+                <span class="challenge-icon">✦</span>
+                <span><strong>DAILY TRIAL</strong><small id="daily-date">Same puzzle for everyone</small></span>
+                <span class="challenge-arrow">↗</span>
+              </button>
+              <button class="challenge-button ghost-button" id="ghost-button" type="button">
+                <span class="challenge-icon ghost-icon">◌</span>
+                <span><strong>GHOST RUN</strong><small>Race your personal best</small></span>
+                <span class="challenge-arrow">↗</span>
+              </button>
+            </div>
+
+            <div class="side-note"><span class="note-dot"></span><span>Clean taps build a streak. Every 5 in a row, one ring surges.</span></div>
+          </aside>
+        </section>
+
+        <footer class="footer-line">
+          <span>DESIGNED TO DISTRACT.</span>
+          <span>LISTEN CLOSE. MOVE FAST.</span>
+          <button id="how-button" type="button">HOW TO PLAY <span aria-hidden="true">↗</span></button>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="reminder-dialog" class="how-dialog settings-dialog">
+      <button class="dialog-close" id="close-reminder-dialog" type="button" aria-label="Close">×</button>
+      <span class="micro-label">MAKE IT A DAILY RITUAL</span>
+      <h2>Set your interruption.</h2>
+      <p class="dialog-description">Orbit Panic can bring a small prompt above your other windows while you’re active. Snooze or skip it any time.</p>
+      <form id="reminder-form" class="reminder-form">
+        <label class="setting-check"><span><strong>Interrupt me on this PC</strong><small>Prompts appear only while you’re using the computer.</small></span><input id="reminder-enabled" type="checkbox" /></label>
+        <label class="setting-row"><span>Reminder cadence</span><select id="reminder-cadence"><option value="daily">Once each day</option><option value="interval">Repeat during the day</option><option value="off">Off</option></select></label>
+        <label class="setting-row" id="daily-time-row"><span>Daily prompt time</span><input id="daily-time" type="time" value="15:00" /></label>
+        <label class="setting-row" id="interval-row"><span>Repeat every</span><select id="interval-minutes"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option></select></label>
+        <label class="setting-row"><span>Quiet hours</span><span class="quiet-range"><input id="quiet-start" type="time" value="09:00" /><i>to</i><input id="quiet-end" type="time" value="19:00" /></span></label>
+        <label class="setting-check"><span><strong>Open when I sign in</strong><small>Keep the reminder running in the system tray.</small></span><input id="start-at-login" type="checkbox" /></label>
+        <div class="settings-notice" id="settings-notice">Settings are saved on this PC.</div>
+        <button class="button button-primary" type="submit">SAVE REMINDER SETTINGS</button>
+      </form>
+    </dialog>
+
+    <dialog id="how-dialog" class="how-dialog">
+      <button class="dialog-close" id="close-dialog" type="button" aria-label="Close">×</button>
+      <span class="micro-label">THE RULES ARE SIMPLE</span>
+      <h2>The rings aren't.</h2>
+      <ol>
+        <li>Find the number shown at the top of the board.</li>
+        <li>Tap targets in order before the timer reaches zero.</li>
+        <li>Wrong taps break your streak and cost a second.</li>
+        <li>Every fifth clean tap makes one ring surge faster.</li>
+      </ol>
+      <p>When time runs out, guess how far you got. Then compare it with your actual score.</p>
+      <button class="button button-primary" id="got-it-button" type="button">GOT IT</button>
+    </dialog>
+
+    <script src="game.js"></script>
+  </body>
+</html>
+
